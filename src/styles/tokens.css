@@ -1,0 +1,23 @@
+/* Design system tokens — sharp geometry, editorial contrast, zero gradients */
+:root {
+  --bg-navy: #0e1621;
+  --bg-surface: #131d2b;
+  --bg-panel: #101926;
+
+  --accent-teal: #4fd1c0;
+  --accent-teal-dim: rgba(79, 209, 192, 0.22);
+  /* Red is strictly reserved for the vulnerable node in The Patch */
+  --alert-red: #ef4444;
+
+  --text-primary: #e6edf3;
+  --text-muted: #9fb0c3;
+
+  --border-hairline: rgba(230, 237, 243, 0.14);
+  --border-teal: rgba(79, 209, 192, 0.45);
+
+  --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+
+  --hud-height: 56px;
+  --radius-sharp: 2px;
+}
