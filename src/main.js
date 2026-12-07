@@ -13,9 +13,15 @@ document.querySelector('#university').textContent = education.university;
 const main = document.querySelector('main');
 main.innerHTML = `
   <section class="lead" aria-labelledby="lead-title">
-    <div class="lead-copy"><h2 id="lead-title">Which host would you <em>isolate?</em></h2>
-      <p>Examine the evidence from a simulated three-host environment and decide.</p>
-      <a class="primary" href="#section-patch">Open case file <span aria-hidden="true">⟶</span></a>
+    <div class="lead-copy">
+      <small class="lead-kicker">${hero.name}</small>
+      <h2 id="lead-title">${hero.subtitle}</h2>
+      <p class="lead-role">${hero.roleNote}</p>
+      <p class="lead-status"><a href="#section-contact">Open to work and internships</a></p>
+      <div class="lead-actions">
+        <a class="primary" href="#section-patch">Open case file <span aria-hidden="true">⟶</span></a>
+        <a class="secondary" href="${import.meta.env.BASE_URL}Shivprasad_Resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
   <section class="work" id="section-projects" aria-labelledby="work-title">
@@ -42,7 +48,6 @@ main.innerHTML = `
       <button class="primary" id="contain-host">Isolate selected host</button><p id="incident-feedback" role="status"></p>
     </article>
   </section>
-  <section class="about" id="about"><small>About the author</small><h2>${hero.name}</h2><p class="statement">${hero.subtitle}</p><i>${hero.roleNote}</i><p><a href="#section-contact">Open to work and internships</a></p><p class="resume-line"><a class="primary" href="${import.meta.env.BASE_URL}Shivprasad_Resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a> <small>PDF · 1 page</small></p></section>
   <section class="field-notes" id="section-experience" aria-labelledby="file-title">
     <div class="notebook-heading"><div><h2 id="file-title">Field notebook</h2>
       <p>Review a file in each folder to fill your stamp card. Paperwork finally has a perk.</p></div>

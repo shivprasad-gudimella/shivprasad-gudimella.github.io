@@ -34,12 +34,18 @@ nav a:hover { text-decoration: underline; }
 .byline a { text-decoration: none; font-style: italic; }
 .byline b { margin-inline: .55rem; color: var(--accent); }
 .lead { display: grid; grid-template-columns: 1fr; align-items: center; padding: clamp(2rem,4.5vw,4.5rem) 0; }
-.lead h2 { font-size: clamp(2.8rem,4.8vw,4.75rem); max-width: 13ch; text-wrap: balance; line-height: 1.02; letter-spacing: -.045em; }
+.lead-kicker { display: block; color: var(--accent); margin-bottom: .75rem; }
+.lead h2 { font-size: clamp(2.5rem,4.6vw,4.45rem); max-width: 18ch; text-wrap: balance; line-height: 1.04; letter-spacing: -.042em; }
 .lead h2 em { position: relative; font-style: normal; }
 .lead h2 em::after { content:''; position: absolute; background: var(--accent); height: .045em; bottom: -.035em; left: 1%; right: -1%; border-radius: 65% 20% 55% 35%; transform: rotate(-1deg); }
-.lead-copy p { margin: 1.45rem 0 1rem; font-size: clamp(1.05rem,1.3vw,1.25rem); line-height: 1.27; max-width: 34ch; }
+.lead-role { margin: 1.25rem 0 .35rem; font-size: clamp(1.05rem,1.25vw,1.22rem); font-style: italic; color: var(--muted); max-width: 48ch; }
+.lead-status { margin: 0 0 1.45rem; font-size: 1.05rem; }
+.lead-status a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1em; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
 .primary { display: inline-flex; align-items: center; gap: 1.3rem; background: var(--accent); color: var(--paper); border: 1px solid var(--accent); text-decoration: none; padding: .6rem 1.1rem; font-size: 1.2rem; }
 .primary:hover { background: #ffce68; color: var(--paper); }
+.secondary { display: inline-flex; align-items: center; gap: .85rem; background: rgba(21, 26, 35, 0.72); color: var(--ink); border: 1px solid var(--rule); text-decoration: none; padding: .6rem 1.1rem; font-size: 1.1rem; }
+.secondary:hover { border-color: var(--accent); color: var(--accent); }
 figure img { filter: grayscale(1) sepia(.22) brightness(.87) contrast(1.1); width: 100%; height: auto; display: block; }
 figcaption { display: flex; justify-content: space-between; color: var(--muted); margin-top: .55rem; font-size: .76rem; }
 figcaption i { color: var(--accent); }
