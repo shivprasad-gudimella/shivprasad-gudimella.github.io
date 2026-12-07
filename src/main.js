@@ -19,8 +19,20 @@ main.innerHTML = `
     </div>
   </section>
   <section class="work" id="section-projects" aria-labelledby="work-title">
-    <h2 id="work-title">Selected <br>work</h2>
-    ${projects.map(p => `<button class="project" data-project-id="${p.id}"><small>Project ${p.index}</small><strong>${p.title}</strong><span>${p.stack.slice(0,2).join(' / ')}</span><b aria-hidden="true">↗</b></button>`).join('')}
+    <div class="work-head">
+      <div><small>Dossier · 03 Builds</small><h2 id="work-title">Selected <em>work</em></h2></div>
+      <p>Click any project to inspect architecture, stack, and source repository.</p>
+    </div>
+    <div class="work-grid">
+      ${projects.map(p => `
+        <button class="project" data-project-id="${p.id}">
+          <div class="project-top"><small>Project ${p.index}</small><b aria-hidden="true">↗</b></div>
+          <strong>${p.title}</strong>
+          <p class="project-desc">${p.shortDesc}</p>
+          <ul class="project-tags" aria-label="Tech stack">${p.stack.slice(0, 3).map(tag => `<li>${tag}</li>`).join('')}</ul>
+        </button>
+      `).join('')}
+    </div>
   </section>
   <section class="case spread" id="section-patch">
     <header><small>Interactive case file</small><h2>Three-host investigation</h2><p>${patch.summary}</p><p class="stamp" id="patch-status-text">${patch.statusUnpatched}</p></header>
