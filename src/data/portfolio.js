@@ -81,7 +81,7 @@ export const PORTFOLIO_DATA = {
       description:
         'Designed and engineered an automated web application security scanner tailored for Indian small and medium businesses. Performs reconnaissance, header and TLS posture checks, injection surface probing, and prioritized remediation reporting without enterprise licensing overhead. The desktop interface includes live logs, session history, and PDF and JSON reports. Findings combine NVD/CVE enrichment with India-focused compliance mapping.',
       stack: ['Python', 'OWASP Top 10', 'Automated Recon', 'Remediation Reporting'],
-      links: [{ label: 'GitHub Repository', url: 'https://github.com/NanuOp/Web-Vulnerability-Scanner' }]
+      links: [{ label: 'GitHub Repository', url: 'https://github.com/shivprasad-gudimella/OBSCURE' }]
     },
     {
       id: 'stocksage',
@@ -96,7 +96,7 @@ export const PORTFOLIO_DATA = {
       links: [
         {
           label: 'GitHub Repository',
-          url: 'https://github.com/NanuOp/StockSage'
+          url: 'https://github.com/shivprasad-gudimella/StockSage'
         }
       ]
     },
@@ -107,7 +107,7 @@ export const PORTFOLIO_DATA = {
       shortDesc: 'Bluetooth protocol research on wearable devices.',
       description: 'Analyzed Bluetooth Low Energy packet streams from WHOOP 4.0 and Fireblott devices and reconstructed how the devices encode their data.',
       stack: ['Bluetooth Low Energy', 'Protocol analysis'],
-      links: [{ label: 'GitHub Repository', url: 'https://github.com/NanuOp/OpenWhoop' }]
+      links: [{ label: 'GitHub Repository', url: 'https://github.com/shivprasad-gudimella/OpenWhoop' }]
     }
   ],
 
@@ -158,8 +158,8 @@ export const PORTFOLIO_DATA = {
     },
     { category: 'Labs', title: 'TryHackMe fieldwork', detail: 'The résumé records 48+ completed labs and a top 7% ranking, covering OSINT, privilege escalation, and CTFs.', url: 'https://tryhackme.com/p/G.Shivprasad', link: 'View lab profile' },
     { category: 'Labs', title: 'AWS cloud security', detail: 'Completed hands-on Cybr labs covering IAM, S3, secrets, enumeration, and temporary credentials through STS.' },
-    { category: 'Labs', title: 'Malware analysis', detail: 'A collection of security research notes and malware analysis work.', url: 'https://github.com/NanuOp/MalwareAnalysis', link: 'Open research repository' },
-    { category: 'Labs', title: 'Offensive labs', detail: 'A collection of completed Proving Grounds Play lab work.', url: 'https://github.com/NanuOp/OffSec-Proving-Grounds-Play', link: 'Open lab repository' }
+    { category: 'Labs', title: 'Malware analysis', detail: 'A collection of security research notes and malware analysis work.', url: 'https://github.com/shivprasad-gudimella/MalwareAnalysis', link: 'Open research repository' },
+    { category: 'Labs', title: 'Offensive labs', detail: 'A collection of completed Proving Grounds Play lab work.', url: 'https://github.com/shivprasad-gudimella/OffSec-Proving-Grounds-Play', link: 'Open lab repository' }
   ],
 
   focusAreas: [
@@ -208,8 +208,8 @@ export const PORTFOLIO_DATA = {
       },
       {
         label: 'GitHub',
-        handle: 'github.com/NanuOp',
-        url: 'https://github.com/NanuOp'
+        handle: 'github.com/shivprasad-gudimella',
+        url: 'https://github.com/shivprasad-gudimella'
       },
       {
         label: 'LinkedIn',
