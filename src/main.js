@@ -6,7 +6,6 @@ import { openProject } from './ui/ProjectPanel.js';
 import { mountFieldNotes } from './ui/FieldNotes.js';
 import { mountSounds } from './ui/Sounds.js';
 import { mountCyberBackdrop } from './ui/CyberBackdrop.js';
-import evidencePhoto from './assets/relay-evidence.webp';
 
 const { hero, patch, projects, experience, notebooks, focusAreas, education, contact } = PORTFOLIO_DATA;
 document.querySelector('#author').textContent = hero.name;
@@ -18,8 +17,6 @@ main.innerHTML = `
       <p>Examine the evidence from a simulated three-host environment and decide.</p>
       <a class="primary" href="#section-patch">Open case file <span aria-hidden="true">⟶</span></a>
     </div>
-    <figure><img src="${evidencePhoto}" width="864" height="540" alt="Halftone photograph of Ethernet ports with the middle cable circled.">
-      <figcaption>Three-host investigation <i>Network evidence</i></figcaption></figure>
   </section>
   <section class="work" id="section-projects" aria-labelledby="work-title">
     <h2 id="work-title">Selected <br>work</h2>
