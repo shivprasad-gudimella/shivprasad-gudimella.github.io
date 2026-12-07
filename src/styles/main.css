@@ -33,14 +33,14 @@ nav a:hover { text-decoration: underline; }
 .byline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; padding-block: .65rem; font-size: clamp(.98rem, 1.2vw, 1.2rem); }
 .byline a { text-decoration: none; font-style: italic; }
 .byline b { margin-inline: .55rem; color: var(--accent); }
-.lead { display: grid; grid-template-columns: 1fr; align-items: center; padding: clamp(2rem,4.5vw,4.5rem) 0; }
-.lead-kicker { display: block; color: var(--accent); margin-bottom: .75rem; }
-.lead h2 { font-size: clamp(2.5rem,4.6vw,4.45rem); max-width: 18ch; text-wrap: balance; line-height: 1.04; letter-spacing: -.042em; }
-.lead h2 em { position: relative; font-style: normal; }
-.lead h2 em::after { content:''; position: absolute; background: var(--accent); height: .045em; bottom: -.035em; left: 1%; right: -1%; border-radius: 65% 20% 55% 35%; transform: rotate(-1deg); }
-.lead-role { margin: 1.25rem 0 .35rem; font-size: clamp(1.05rem,1.25vw,1.22rem); font-style: italic; color: var(--muted); max-width: 48ch; }
-.lead-status { margin: 0 0 1.45rem; font-size: 1.05rem; }
-.lead-status a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1em; }
+.lead { display: grid; grid-template-columns: 1fr; align-items: center; padding: clamp(2.2rem,5vw,4.8rem) 0; }
+.lead-copy { text-align: left; max-width: 68ch; }
+.lead h2 { font-size: clamp(2.8rem,6.4vw,6rem); font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .94; margin-bottom: .7rem; }
+.lead-headline { font-size: clamp(1.35rem,2.4vw,2.2rem); font-weight: 600; color: var(--accent); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 1.1rem; max-width: 34ch; }
+.lead-role { margin: 0 0 .35rem; font-size: clamp(1rem,1.2vw,1.15rem); color: var(--muted); }
+.lead-status { margin: 0 0 1.65rem; font-size: 1.05rem; font-style: italic; }
+.lead-status a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: .1em; }
+.lead-status a:hover { color: var(--accent); }
 .lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
 .primary { display: inline-flex; align-items: center; gap: 1.3rem; background: var(--accent); color: var(--paper); border: 1px solid var(--accent); text-decoration: none; padding: .6rem 1.1rem; font-size: 1.2rem; }
 .primary:hover { background: #ffce68; color: var(--paper); }

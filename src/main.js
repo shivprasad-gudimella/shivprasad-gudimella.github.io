@@ -14,8 +14,8 @@ const main = document.querySelector('main');
 main.innerHTML = `
   <section class="lead" aria-labelledby="lead-title">
     <div class="lead-copy">
-      <small class="lead-kicker">${hero.name}</small>
-      <h2 id="lead-title">${hero.subtitle}</h2>
+      <h2 id="lead-title">${hero.name}</h2>
+      <p class="lead-headline">${hero.subtitle}</p>
       <p class="lead-role">${hero.roleNote}</p>
       <p class="lead-status"><a href="#section-contact">Open to work and internships</a></p>
       <div class="lead-actions">
