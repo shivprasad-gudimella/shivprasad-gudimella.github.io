@@ -59,7 +59,7 @@ export const WAYPOINTS = [
 export const PORTFOLIO_DATA = {
   hero: {
     name: 'Shivprasad Gudimella',
-    subtitle: 'I find the weak points in software before attackers do.',
+    subtitle: 'I find the weak points in applications before attackers do.',
     roleNote: 'Final-year Cybersecurity Engineering · University of Mumbai'
   },
 
