@@ -1,15 +1,20 @@
-/* Fixed multi-layer cybersecurity atmospheric backdrop & SOC watch control */
+/* Fixed multi-layer offensive / red-team atmospheric backdrop & op-window control */
 :root {
-  --sky-top: #090e17;
-  --sky-mid: #0e1624;
-  --sky-hor: #162235;
-  --stars-o: 0.85;
-  --beam-o: 0.22;
-  --grid-o: 0.16;
+  --sky-top: #0c0910;
+  --sky-mid: #16101b;
+  --sky-hor: #281620;
+  --stars-o: 0.95;
+  --beam-o: 0.65;
+  --grid-o: 0.28;
 }
 
-header.mast,
-main {
+header.mast {
+  position: relative;
+  z-index: 20;
+}
+
+main,
+footer {
   position: relative;
   z-index: 1;
 }
@@ -20,17 +25,16 @@ main {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--sky-hor) 100%);
-  transition: background 0.6s ease;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-hor) 100%);
+  transition: background 0.35s ease;
 }
 
-/* Soft vignette scrim so editorial typography stays high-contrast */
+/* Subtle edge vignette only — keeps center sky, beam, and packet trails clearly visible */
 #cyber-backdrop::after {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 85% 70% at 50% 38%, rgba(16, 19, 24, 0.22) 0%, rgba(10, 13, 18, 0.72) 100%);
+  background: radial-gradient(ellipse 95% 85% at 50% 42%, transparent 35%, rgba(8, 10, 14, 0.52) 100%);
   pointer-events: none;
 }
 
@@ -42,44 +46,44 @@ main {
   will-change: transform;
 }
 
-/* Subtle tactical grid & radar rings */
+/* Subtle tactical targeting grid */
 .cyber-grid {
   opacity: var(--grid-o);
   background-image:
-    linear-gradient(to right, rgba(79, 209, 192, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(79, 209, 192, 0.12) 1px, transparent 1px);
+    linear-gradient(to right, rgba(239, 68, 68, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.14) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, transparent 5%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.9) 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 5%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.9) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.95) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.95) 100%);
 }
 
-/* Sweeping watchtower / SOC radar beam (inspired by dipankarchettri.github.io .beam) */
+/* Sweeping Red-Team Recon / Target-Sweep Beam */
 .cyber-beam-wrap {
   position: absolute;
-  left: 84%;
-  top: 66%;
+  left: 82%;
+  top: 64%;
   width: 0;
   height: 0;
   opacity: var(--beam-o);
-  transition: opacity 0.6s ease;
+  transition: opacity 0.35s ease;
 }
 
 .cyber-beam {
   position: absolute;
-  left: -120vmax;
-  top: -120vmax;
-  width: 240vmax;
-  height: 240vmax;
+  left: -130vmax;
+  top: -130vmax;
+  width: 260vmax;
+  height: 260vmax;
   background: conic-gradient(
     from 0deg at 50% 50%,
     transparent 0deg,
-    rgba(233, 188, 85, 0.02) 8deg,
-    rgba(233, 188, 85, 0.24) 18deg,
-    rgba(79, 209, 192, 0.14) 24deg,
-    rgba(233, 188, 85, 0.02) 34deg,
+    rgba(239, 68, 68, 0.03) 6deg,
+    rgba(239, 68, 68, 0.32) 16deg,
+    rgba(233, 188, 85, 0.22) 22deg,
+    rgba(239, 68, 68, 0.03) 32deg,
     transparent 44deg
   );
-  animation: cyber-sweep 22s linear infinite;
+  animation: cyber-sweep 18s linear infinite;
   transform-origin: 50% 50%;
 }
 
@@ -90,17 +94,17 @@ main {
 
 .cyber-stars {
   opacity: var(--stars-o);
-  transition: opacity 0.6s ease;
+  transition: opacity 0.35s ease;
 }
 
 .cyber-star {
-  animation: cyber-twinkle var(--dur, 5s) ease-in-out infinite alternate;
+  animation: cyber-twinkle var(--dur, 4.5s) ease-in-out infinite alternate;
   animation-delay: var(--del, 0s);
 }
 
 @keyframes cyber-twinkle {
-  0% { opacity: 0.2; }
-  100% { opacity: 0.95; }
+  0% { opacity: 0.25; }
+  100% { opacity: 1; }
 }
 
 .cyber-horizon {
@@ -109,27 +113,26 @@ main {
   display: block;
 }
 
-/* Watchtower & relay pulse */
 .cyber-beacon-ring {
   transform-box: fill-box;
   transform-origin: center;
-  animation: beacon-pulse 3.6s ease-out infinite;
+  animation: beacon-pulse 3.2s ease-out infinite;
 }
 
 @keyframes beacon-pulse {
-  0% { transform: scale(0.6); opacity: 0.85; }
-  100% { transform: scale(2.8); opacity: 0; }
+  0% { transform: scale(0.55); opacity: 0.95; }
+  100% { transform: scale(3.1); opacity: 0; }
 }
 
-#cyber-backdrop.is-contained .anomaly-led {
-  fill: #4fd1c0;
+#cyber-backdrop.is-contained .target-led {
+  fill: #e9bc55;
 }
 
-#cyber-backdrop.is-contained .anomaly-ring {
-  stroke: #4fd1c0;
+#cyber-backdrop.is-contained .target-ring {
+  stroke: #e9bc55;
 }
 
-/* Watch / Time-of-day control in header nav */
+/* Op-Window / Time-of-day control in header nav */
 .watch-control {
   position: relative;
   display: inline-flex;
@@ -151,29 +154,29 @@ main {
 
 .watch-btn:hover,
 .watch-btn[aria-expanded="true"] {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: #ff6b6b;
+  border-color: #ef4444;
 }
 
 .watch-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  background: #ef4444;
+  box-shadow: 0 0 9px #ef4444;
 }
 
 .watch-panel {
   position: absolute;
   right: 0;
   top: calc(100% + .5rem);
-  z-index: 30;
-  width: min(86vw, 270px);
-  padding: .9rem 1rem;
-  background: var(--surface);
+  z-index: 50;
+  width: min(86vw, 275px);
+  padding: .95rem 1rem;
+  background: #171c24;
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--accent);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  border-top: 3px solid #ef4444;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
 }
 
 .watch-panel[hidden] {
@@ -188,27 +191,27 @@ main {
   font: 600 .72rem/1.3 'Courier New', monospace;
   text-transform: uppercase;
   letter-spacing: .08em;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .watch-range {
   width: 100%;
-  accent-color: var(--accent);
+  accent-color: #ef4444;
   cursor: pointer;
 }
 
 .watch-ticks {
   display: flex;
   justify-content: space-between;
-  margin-top: .3rem;
+  margin-top: .35rem;
   font: 600 .68rem/1 'Courier New', monospace;
   color: var(--muted);
 }
 
 .watch-live {
   background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid #ef4444;
+  color: #ff7b7b;
   padding: .2rem .5rem;
   font: 600 .68rem/1.2 'Courier New', monospace;
   text-transform: uppercase;

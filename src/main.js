@@ -23,7 +23,7 @@ main.innerHTML = `
   </section>
   <section class="work" id="section-projects" aria-labelledby="work-title">
     <h2 id="work-title">Selected <br>work</h2>
-    ${projects.map(p => `<button class="project" data-project-id="${p.id}"><small>Project file ${p.index}</small><strong>${p.title}</strong><span>${p.stack.slice(0,2).join(' / ')}</span><b aria-hidden="true">↗</b></button>`).join('')}
+    ${projects.map(p => `<button class="project" data-project-id="${p.id}"><small>Project ${p.index}</small><strong>${p.title}</strong><span>${p.stack.slice(0,2).join(' / ')}</span><b aria-hidden="true">↗</b></button>`).join('')}
   </section>
   <section class="case spread" id="section-patch">
     <header><small>Interactive case file</small><h2>Three-host investigation</h2><p>${patch.summary}</p><p class="stamp" id="patch-status-text">${patch.statusUnpatched}</p></header>

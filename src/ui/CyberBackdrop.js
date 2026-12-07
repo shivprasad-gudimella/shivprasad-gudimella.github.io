@@ -1,14 +1,14 @@
 /**
- * Cybersecurity-themed multi-layer parallax & live time-of-day backdrop,
+ * Offensive / Red-Team multi-layer parallax & live time-of-day backdrop,
  * inspired by atmospheric depth + sweeping beacon + live traffic paths.
  */
 
 const PALETTE_KEYS = [
-  { e: -1.0, top: '#070b12', mid: '#0b1320', hor: '#122033', stars: 0.95, beam: 0.28, grid: 0.18, phase: 'Night Watch' },
-  { e: -0.25, top: '#080d16', mid: '#0e1727', hor: '#17273d', stars: 0.85, beam: 0.25, grid: 0.17, phase: 'Night Watch' },
-  { e: -0.05, top: '#0f1829', mid: '#1b273d', hor: '#352e27', stars: 0.45, beam: 0.22, grid: 0.15, phase: 'Dawn Audit' },
-  { e: 0.15, top: '#111b29', mid: '#182638', hor: '#273342', stars: 0.18, beam: 0.14, grid: 0.13, phase: 'Day Ops' },
-  { e: 1.0, top: '#0f1722', mid: '#162232', hor: '#213042', stars: 0.12, beam: 0.12, grid: 0.12, phase: 'Day Ops' }
+  { e: -1.0, top: '#09070c', mid: '#130d18', hor: '#25121c', stars: 0.98, beam: 0.72, grid: 0.30 },
+  { e: -0.25, top: '#0c0a12', mid: '#17111e', hor: '#2d1622', stars: 0.88, beam: 0.65, grid: 0.28 },
+  { e: -0.05, top: '#141222', mid: '#2b1c2d', hor: '#5c2824', stars: 0.48, beam: 0.56, grid: 0.24 },
+  { e: 0.15, top: '#151d2e', mid: '#212e42', hor: '#3b3336', stars: 0.20, beam: 0.38, grid: 0.20 },
+  { e: 1.0, top: '#182436', mid: '#24344a', hor: '#354354', stars: 0.12, beam: 0.30, grid: 0.18 }
 ];
 
 function hexToRgb(h) {
@@ -28,27 +28,26 @@ function elevationForHour(h) {
 }
 
 function phaseLabel(h, e) {
-  if (e < -0.14) return 'Night Watch';
-  if (e < 0.08) return h < 12 ? 'Dawn Audit' : 'Dusk Recon';
-  return 'Day Ops';
+  if (e < -0.14) return 'Midnight Op';
+  if (e < 0.08) return h < 12 ? 'Pre-Dawn Recon' : 'Dusk Intrusion';
+  return 'Daylight Audit';
 }
 
 function createStarField() {
   const nodes = [];
-  // Deterministic pseudo-random telemetry stars
   let s = 4219;
   const next = () => {
     s = (s * 1664525 + 1013904223) >>> 0;
     return s / 4294967296;
   };
-  for (let i = 0; i < 64; i++) {
+  for (let i = 0; i < 72; i++) {
     const x = (next() * 1580 + 10).toFixed(1);
-    const y = (next() * 540 + 15).toFixed(1);
-    const r = (0.7 + next() * 1.4).toFixed(2);
-    const isAccent = i % 7 === 0;
-    const isTeal = i % 11 === 0;
-    const fill = isAccent ? '#e9bc55' : isTeal ? '#4fd1c0' : '#dce4ee';
-    const dur = (3.2 + next() * 4.8).toFixed(2);
+    const y = (next() * 580 + 15).toFixed(1);
+    const r = (0.8 + next() * 1.5).toFixed(2);
+    const isRed = i % 6 === 0;
+    const isAmber = i % 9 === 0;
+    const fill = isRed ? '#ef4444' : isAmber ? '#e9bc55' : '#e2e6ec';
+    const dur = (2.8 + next() * 4.4).toFixed(2);
     const del = (-next() * 5).toFixed(2);
     nodes.push(
       `<circle class="cyber-star" cx="${x}" cy="${y}" r="${r}" fill="${fill}" style="--dur:${dur}s;--del:${del}s"/>`
@@ -74,77 +73,77 @@ function buildBackdropMarkup() {
       <svg class="cyber-horizon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" focusable="false">
         <defs>
           <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#141d2b" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="#090d14" stop-opacity="0.98"/>
+            <stop offset="0%" stop-color="#191622" stop-opacity="0.94"/>
+            <stop offset="100%" stop-color="#090a0e" stop-opacity="0.99"/>
           </linearGradient>
+          <radialGradient id="pktRed">
+            <stop offset="0%" stop-color="#ffd9d9" stop-opacity="1"/>
+            <stop offset="38%" stop-color="#ef4444" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+          </radialGradient>
           <radialGradient id="pktAmber">
             <stop offset="0%" stop-color="#fff4d1" stop-opacity="1"/>
-            <stop offset="40%" stop-color="#e9bc55" stop-opacity="0.55"/>
+            <stop offset="38%" stop-color="#e9bc55" stop-opacity="0.65"/>
             <stop offset="100%" stop-color="#e9bc55" stop-opacity="0"/>
           </radialGradient>
-          <radialGradient id="pktTeal">
-            <stop offset="0%" stop-color="#d8fff9" stop-opacity="1"/>
-            <stop offset="40%" stop-color="#4fd1c0" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#4fd1c0" stop-opacity="0"/>
-          </radialGradient>
-          <path id="fiberA" d="M-40,795 C240,745 480,820 790,775 C1090,730 1320,790 1640,745"/>
-          <path id="fiberB" d="M1640,835 C1320,795 1040,860 760,815 C460,770 220,835 -40,815"/>
-          <path id="fiberC" d="M180,870 C470,825 760,735 1080,765 C1240,780 1344,660 1344,660"/>
+          <path id="attackPathA" d="M-40,785 C250,720 490,805 775,700 C1020,760 1290,715 1640,750"/>
+          <path id="attackPathB" d="M1640,825 C1320,775 1040,850 760,795 C460,745 220,825 -40,805"/>
+          <path id="attackPathC" d="M160,865 C470,810 770,710 1090,755 C1240,775 1312,645 1312,645"/>
         </defs>
 
-        <!-- Distant perimeter ridge & server monoliths -->
-        <path d="M0,1000 L0,835 L95,835 L95,785 L155,785 L155,820 L230,820 L230,750 L295,750 L295,805 L385,805 L385,770 L455,770 L455,825 L570,825 L570,740 L640,740 L640,790 L745,790 L745,725 L805,725 L805,785 L920,785 L920,755 L995,755 L995,815 L1120,815 L1120,735 L1195,735 L1195,795 L1315,795 L1315,695 L1375,695 L1375,780 L1475,780 L1475,810 L1600,810 L1600,1000 Z" fill="url(#skylineGrad)"/>
+        <!-- Target infrastructure & server-rack perimeter skyline -->
+        <path d="M0,1000 L0,835 L95,835 L95,785 L155,785 L155,820 L230,820 L230,750 L295,750 L295,805 L385,805 L385,770 L455,770 L455,825 L570,825 L570,740 L640,740 L640,790 L745,790 L745,725 L805,725 L805,785 L920,785 L920,755 L995,755 L995,815 L1120,815 L1120,735 L1195,735 L1195,795 L1282,795 L1282,685 L1342,685 L1342,780 L1475,780 L1475,810 L1600,810 L1600,1000 Z" fill="url(#skylineGrad)"/>
 
-        <!-- Watchtower / SOC beacon mast -->
-        <line x1="1344" y1="695" x2="1344" y2="660" stroke="#465568" stroke-width="2.5"/>
-        <circle class="cyber-beacon-ring" cx="1344" cy="660" r="8" fill="none" stroke="#e9bc55" stroke-width="1.4"/>
-        <circle cx="1344" cy="660" r="3.2" fill="#e9bc55"/>
+        <!-- Recon / C2 sweeping tower mast -->
+        <line x1="1312" y1="685" x2="1312" y2="645" stroke="#5a4b52" stroke-width="2.5"/>
+        <circle class="cyber-beacon-ring" cx="1312" cy="645" r="9" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+        <circle cx="1312" cy="645" r="3.4" fill="#ef4444"/>
 
-        <!-- Middle relay node (anomalous until host is isolated) -->
-        <line x1="775" y1="725" x2="775" y2="700" stroke="#465568" stroke-width="2"/>
-        <circle class="cyber-beacon-ring anomaly-ring" cx="775" cy="700" r="7" fill="none" stroke="#ef4444" stroke-width="1.3"/>
-        <circle class="anomaly-led" cx="775" cy="700" r="2.8" fill="#ef4444"/>
+        <!-- Compromised target relay (turns amber when isolated in Case File) -->
+        <line x1="775" y1="725" x2="775" y2="700" stroke="#5a4b52" stroke-width="2"/>
+        <circle class="cyber-beacon-ring target-ring" cx="775" cy="700" r="8" fill="none" stroke="#ef4444" stroke-width="1.4"/>
+        <circle class="target-led" cx="775" cy="700" r="3" fill="#ef4444"/>
 
-        <!-- Fiber conduit lines -->
-        <use href="#fiberA" fill="none" stroke="#4fd1c0" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 7"/>
-        <use href="#fiberB" fill="none" stroke="#e9bc55" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="3 8"/>
-        <use href="#fiberC" fill="none" stroke="#4fd1c0" stroke-opacity="0.12" stroke-width="1"/>
+        <!-- Attack-vector & probe paths -->
+        <use href="#attackPathA" fill="none" stroke="#ef4444" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="5 7"/>
+        <use href="#attackPathB" fill="none" stroke="#e9bc55" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="3 8"/>
+        <use href="#attackPathC" fill="none" stroke="#ef4444" stroke-opacity="0.15" stroke-width="1.1"/>
 
-        <!-- Animated telemetry packets -->
+        <!-- Animated probe & exfil packets -->
         <g>
-          <circle r="11" fill="url(#pktTeal)">
-            <animateMotion dur="19s" repeatCount="indefinite" begin="-3s"><mpath href="#fiberA"/></animateMotion>
+          <circle r="13" fill="url(#pktRed)">
+            <animateMotion dur="16s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
           </circle>
-          <circle r="2.2" fill="#d8fff9">
-            <animateMotion dur="19s" repeatCount="indefinite" begin="-3s"><mpath href="#fiberA"/></animateMotion>
-          </circle>
-
-          <circle r="10" fill="url(#pktAmber)">
-            <animateMotion dur="24s" repeatCount="indefinite" begin="-11s"><mpath href="#fiberB"/></animateMotion>
-          </circle>
-          <circle r="2" fill="#fff4d1">
-            <animateMotion dur="24s" repeatCount="indefinite" begin="-11s"><mpath href="#fiberB"/></animateMotion>
+          <circle r="2.6" fill="#ffd9d9">
+            <animateMotion dur="16s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
           </circle>
 
-          <circle r="9" fill="url(#pktTeal)">
-            <animateMotion dur="15s" repeatCount="indefinite" begin="-6s"><mpath href="#fiberC"/></animateMotion>
+          <circle r="12" fill="url(#pktAmber)">
+            <animateMotion dur="22s" repeatCount="indefinite" begin="-9s"><mpath href="#attackPathB"/></animateMotion>
           </circle>
-          <circle r="1.8" fill="#4fd1c0">
-            <animateMotion dur="15s" repeatCount="indefinite" begin="-6s"><mpath href="#fiberC"/></animateMotion>
+          <circle r="2.4" fill="#fff4d1">
+            <animateMotion dur="22s" repeatCount="indefinite" begin="-9s"><mpath href="#attackPathB"/></animateMotion>
+          </circle>
+
+          <circle r="11" fill="url(#pktRed)">
+            <animateMotion dur="13s" repeatCount="indefinite" begin="-5s"><mpath href="#attackPathC"/></animateMotion>
+          </circle>
+          <circle r="2.2" fill="#ef4444">
+            <animateMotion dur="13s" repeatCount="indefinite" begin="-5s"><mpath href="#attackPathC"/></animateMotion>
           </circle>
         </g>
 
-        <!-- Rack status LEDs along the perimeter -->
-        <g opacity="0.72">
-          <rect x="248" y="768" width="3" height="2" fill="#4fd1c0"/>
+        <!-- Target rack LEDs -->
+        <g opacity="0.82">
+          <rect x="248" y="768" width="3" height="2" fill="#ef4444"/>
           <rect x="256" y="768" width="3" height="2" fill="#e9bc55"/>
-          <rect x="588" y="758" width="3" height="2" fill="#4fd1c0"/>
-          <rect x="596" y="758" width="3" height="2" fill="#4fd1c0"/>
-          <rect x="760" y="744" width="3" height="2" class="anomaly-led" fill="#ef4444"/>
+          <rect x="588" y="758" width="3" height="2" fill="#e9bc55"/>
+          <rect x="596" y="758" width="3" height="2" fill="#ef4444"/>
+          <rect x="760" y="744" width="3" height="2" class="target-led" fill="#ef4444"/>
           <rect x="1142" y="752" width="3" height="2" fill="#e9bc55"/>
-          <rect x="1150" y="752" width="3" height="2" fill="#4fd1c0"/>
-          <rect x="1332" y="716" width="3" height="2" fill="#e9bc55"/>
-          <rect x="1340" y="716" width="3" height="2" fill="#4fd1c0"/>
+          <rect x="1150" y="752" width="3" height="2" fill="#ef4444"/>
+          <rect x="1300" y="706" width="3" height="2" fill="#e9bc55"/>
+          <rect x="1308" y="706" width="3" height="2" fill="#ef4444"/>
         </g>
       </svg>
     </div>
@@ -183,19 +182,18 @@ export function mountCyberBackdrop(navElement) {
     return phaseLabel(hour, e);
   }
 
-  // Mount compact Watch / Time-of-day control in nav
   let liveMode = true;
   const watchWrap = document.createElement('div');
   watchWrap.className = 'watch-control';
   watchWrap.innerHTML = `
-    <button class="watch-btn" type="button" aria-expanded="false" aria-label="Toggle SOC watch time-of-day control">
+    <button class="watch-btn" type="button" aria-expanded="false" aria-label="Toggle operation window time-of-day control">
       <span class="watch-dot" aria-hidden="true"></span>
       <span class="watch-time">--:--</span>
       <span class="watch-phase"></span>
     </button>
     <div class="watch-panel" hidden>
       <div class="watch-panel-head">
-        <span>SOC Watch Cycle</span>
+        <span>Op Window</span>
         <button class="watch-live" type="button" hidden>Live</button>
       </div>
       <input class="watch-range" type="range" min="0" max="1435" step="5" value="720" aria-label="Time of day">
@@ -232,7 +230,8 @@ export function mountCyberBackdrop(navElement) {
   syncLive();
   const liveTimer = window.setInterval(syncLive, 30000);
 
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (event) => {
+    event.stopPropagation();
     const open = panel.hasAttribute('hidden');
     if (open) {
       panel.removeAttribute('hidden');
@@ -264,7 +263,6 @@ export function mountCyberBackdrop(navElement) {
     syncLive();
   });
 
-  // Smooth pointer + scroll parallax (disabled for reduced motion)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = [...backdrop.querySelectorAll('[data-depth]')];
   let targetX = 0;
@@ -280,8 +278,8 @@ export function mountCyberBackdrop(navElement) {
 
     for (const layer of layers) {
       const depth = parseFloat(layer.dataset.depth || '0.1');
-      const tx = (currentX * depth * 32).toFixed(2);
-      const ty = (currentY * depth * 22 - scrollShift * depth).toFixed(2);
+      const tx = (currentX * depth * 34).toFixed(2);
+      const ty = (currentY * depth * 24 - scrollShift * depth).toFixed(2);
       layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
     }
 
