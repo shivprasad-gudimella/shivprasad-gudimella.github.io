@@ -1,14 +1,14 @@
 /**
- * Offensive / Red-Team multi-layer parallax & live time-of-day backdrop,
- * inspired by atmospheric depth + sweeping beacon + live traffic paths.
+ * Offensive cybersecurity telemetry & network-perimeter parallax backdrop.
+ * Restrained tactical slate palette, passive-recon scanline, and live packet traces.
  */
 
 const PALETTE_KEYS = [
-  { e: -1.0, top: '#09070c', mid: '#130d18', hor: '#25121c', stars: 0.98, beam: 0.72, grid: 0.30 },
-  { e: -0.25, top: '#0c0a12', mid: '#17111e', hor: '#2d1622', stars: 0.88, beam: 0.65, grid: 0.28 },
-  { e: -0.05, top: '#141222', mid: '#2b1c2d', hor: '#5c2824', stars: 0.48, beam: 0.56, grid: 0.24 },
-  { e: 0.15, top: '#151d2e', mid: '#212e42', hor: '#3b3336', stars: 0.20, beam: 0.38, grid: 0.20 },
-  { e: 1.0, top: '#182436', mid: '#24344a', hor: '#354354', stars: 0.12, beam: 0.30, grid: 0.18 }
+  { e: -1.0, top: '#070a0e', mid: '#0b1016', hor: '#101822', stars: 0.75, sweep: 0.30, grid: 0.16 },
+  { e: -0.25, top: '#080c11', mid: '#0c1219', hor: '#121b26', stars: 0.65, sweep: 0.28, grid: 0.15 },
+  { e: -0.05, top: '#0c1118', mid: '#121a24', hor: '#1b2633', stars: 0.42, sweep: 0.24, grid: 0.14 },
+  { e: 0.15, top: '#0e141c', mid: '#141e29', hor: '#1d2a38', stars: 0.22, sweep: 0.18, grid: 0.13 },
+  { e: 1.0, top: '#101720', mid: '#16212d', hor: '#202e3d', stars: 0.15, sweep: 0.15, grid: 0.12 }
 ];
 
 function hexToRgb(h) {
@@ -40,14 +40,12 @@ function createStarField() {
     s = (s * 1664525 + 1013904223) >>> 0;
     return s / 4294967296;
   };
-  for (let i = 0; i < 72; i++) {
-    const x = (next() * 1580 + 10).toFixed(1);
-    const y = (next() * 580 + 15).toFixed(1);
-    const r = (0.8 + next() * 1.5).toFixed(2);
-    const isRed = i % 6 === 0;
-    const isAmber = i % 9 === 0;
-    const fill = isRed ? '#ef4444' : isAmber ? '#e9bc55' : '#e2e6ec';
-    const dur = (2.8 + next() * 4.4).toFixed(2);
+  for (let i = 0; i < 52; i++) {
+    const x = (next() * 1560 + 20).toFixed(1);
+    const y = (next() * 540 + 20).toFixed(1);
+    const r = (0.7 + next() * 0.9).toFixed(2);
+    const fill = i % 9 === 0 ? '#4fd1c0' : i % 13 === 0 ? '#e9bc55' : '#8fa2b7';
+    const dur = (3.4 + next() * 4.6).toFixed(2);
     const del = (-next() * 5).toFixed(2);
     nodes.push(
       `<circle class="cyber-star" cx="${x}" cy="${y}" r="${r}" fill="${fill}" style="--dur:${dur}s;--del:${del}s"/>`
@@ -58,92 +56,73 @@ function createStarField() {
 
 function buildBackdropMarkup() {
   return `
-    <div class="cyber-layer cyber-grid" data-depth="0.08"></div>
-    <div class="cyber-layer cyber-stars" data-depth="0.14">
+    <div class="cyber-layer cyber-grid" data-depth="0.06"></div>
+    <div class="cyber-layer cyber-stars" data-depth="0.12">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" focusable="false">
         ${createStarField()}
       </svg>
     </div>
-    <div class="cyber-layer" data-depth="0.22">
-      <div class="cyber-beam-wrap">
-        <div class="cyber-beam"></div>
-      </div>
+    <div class="cyber-layer" data-depth="0.18">
+      <div class="cyber-scanline"></div>
     </div>
-    <div class="cyber-layer" data-depth="0.34">
+    <div class="cyber-layer" data-depth="0.28">
       <svg class="cyber-horizon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" focusable="false">
         <defs>
           <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#191622" stop-opacity="0.94"/>
-            <stop offset="100%" stop-color="#090a0e" stop-opacity="0.99"/>
+            <stop offset="0%" stop-color="#111822" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#070a0e" stop-opacity="0.99"/>
           </linearGradient>
-          <radialGradient id="pktRed">
-            <stop offset="0%" stop-color="#ffd9d9" stop-opacity="1"/>
-            <stop offset="38%" stop-color="#ef4444" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+          <radialGradient id="pktTeal">
+            <stop offset="0%" stop-color="#d8fff9" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#4fd1c0" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#4fd1c0" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="pktAmber">
-            <stop offset="0%" stop-color="#fff4d1" stop-opacity="1"/>
-            <stop offset="38%" stop-color="#e9bc55" stop-opacity="0.65"/>
+            <stop offset="0%" stop-color="#fff4d1" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#e9bc55" stop-opacity="0.4"/>
             <stop offset="100%" stop-color="#e9bc55" stop-opacity="0"/>
           </radialGradient>
-          <path id="attackPathA" d="M-40,785 C250,720 490,805 775,700 C1020,760 1290,715 1640,750"/>
-          <path id="attackPathB" d="M1640,825 C1320,775 1040,850 760,795 C460,745 220,825 -40,805"/>
-          <path id="attackPathC" d="M160,865 C470,810 770,710 1090,755 C1240,775 1312,645 1312,645"/>
+          <path id="attackPathA" d="M-40,795 C250,745 490,810 775,715 C1020,765 1290,725 1640,760"/>
+          <path id="attackPathB" d="M1640,835 C1320,790 1040,855 760,805 C460,760 220,830 -40,815"/>
         </defs>
 
         <!-- Target infrastructure & server-rack perimeter skyline -->
-        <path d="M0,1000 L0,835 L95,835 L95,785 L155,785 L155,820 L230,820 L230,750 L295,750 L295,805 L385,805 L385,770 L455,770 L455,825 L570,825 L570,740 L640,740 L640,790 L745,790 L745,725 L805,725 L805,785 L920,785 L920,755 L995,755 L995,815 L1120,815 L1120,735 L1195,735 L1195,795 L1282,795 L1282,685 L1342,685 L1342,780 L1475,780 L1475,810 L1600,810 L1600,1000 Z" fill="url(#skylineGrad)"/>
+        <path d="M0,1000 L0,845 L95,845 L95,795 L155,795 L155,830 L230,830 L230,765 L295,765 L295,815 L385,815 L385,780 L455,780 L455,835 L570,835 L570,750 L640,750 L640,800 L745,800 L745,735 L805,735 L805,795 L920,795 L920,765 L995,765 L995,825 L1120,825 L1120,745 L1195,745 L1195,805 L1282,805 L1282,705 L1342,705 L1342,790 L1475,790 L1475,820 L1600,820 L1600,1000 Z" fill="url(#skylineGrad)"/>
 
-        <!-- Recon / C2 sweeping tower mast -->
-        <line x1="1312" y1="685" x2="1312" y2="645" stroke="#5a4b52" stroke-width="2.5"/>
-        <circle class="cyber-beacon-ring" cx="1312" cy="645" r="9" fill="none" stroke="#ef4444" stroke-width="1.5"/>
-        <circle cx="1312" cy="645" r="3.4" fill="#ef4444"/>
+        <!-- Target relay node (turns teal when isolated in Case File) -->
+        <line x1="775" y1="735" x2="775" y2="712" stroke="#3c4a5c" stroke-width="2"/>
+        <circle class="cyber-beacon-ring target-ring" cx="775" cy="712" r="6" fill="none" stroke="#ef4444" stroke-width="1.2"/>
+        <circle class="target-led" cx="775" cy="712" r="2.4" fill="#ef4444"/>
 
-        <!-- Compromised target relay (turns amber when isolated in Case File) -->
-        <line x1="775" y1="725" x2="775" y2="700" stroke="#5a4b52" stroke-width="2"/>
-        <circle class="cyber-beacon-ring target-ring" cx="775" cy="700" r="8" fill="none" stroke="#ef4444" stroke-width="1.4"/>
-        <circle class="target-led" cx="775" cy="700" r="3" fill="#ef4444"/>
+        <!-- Network conduit traces -->
+        <use href="#attackPathA" fill="none" stroke="#4fd1c0" stroke-opacity="0.16" stroke-width="1.1" stroke-dasharray="4 7"/>
+        <use href="#attackPathB" fill="none" stroke="#e9bc55" stroke-opacity="0.14" stroke-width="1.1" stroke-dasharray="3 8"/>
 
-        <!-- Attack-vector & probe paths -->
-        <use href="#attackPathA" fill="none" stroke="#ef4444" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="5 7"/>
-        <use href="#attackPathB" fill="none" stroke="#e9bc55" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="3 8"/>
-        <use href="#attackPathC" fill="none" stroke="#ef4444" stroke-opacity="0.15" stroke-width="1.1"/>
-
-        <!-- Animated probe & exfil packets -->
+        <!-- Crisp packet traces -->
         <g>
-          <circle r="13" fill="url(#pktRed)">
-            <animateMotion dur="16s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
+          <circle r="7" fill="url(#pktTeal)">
+            <animateMotion dur="18s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
           </circle>
-          <circle r="2.6" fill="#ffd9d9">
-            <animateMotion dur="16s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
-          </circle>
-
-          <circle r="12" fill="url(#pktAmber)">
-            <animateMotion dur="22s" repeatCount="indefinite" begin="-9s"><mpath href="#attackPathB"/></animateMotion>
-          </circle>
-          <circle r="2.4" fill="#fff4d1">
-            <animateMotion dur="22s" repeatCount="indefinite" begin="-9s"><mpath href="#attackPathB"/></animateMotion>
+          <circle r="1.8" fill="#4fd1c0">
+            <animateMotion dur="18s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
           </circle>
 
-          <circle r="11" fill="url(#pktRed)">
-            <animateMotion dur="13s" repeatCount="indefinite" begin="-5s"><mpath href="#attackPathC"/></animateMotion>
+          <circle r="7" fill="url(#pktAmber)">
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-10s"><mpath href="#attackPathB"/></animateMotion>
           </circle>
-          <circle r="2.2" fill="#ef4444">
-            <animateMotion dur="13s" repeatCount="indefinite" begin="-5s"><mpath href="#attackPathC"/></animateMotion>
+          <circle r="1.8" fill="#e9bc55">
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-10s"><mpath href="#attackPathB"/></animateMotion>
           </circle>
         </g>
 
-        <!-- Target rack LEDs -->
-        <g opacity="0.82">
-          <rect x="248" y="768" width="3" height="2" fill="#ef4444"/>
-          <rect x="256" y="768" width="3" height="2" fill="#e9bc55"/>
-          <rect x="588" y="758" width="3" height="2" fill="#e9bc55"/>
-          <rect x="596" y="758" width="3" height="2" fill="#ef4444"/>
-          <rect x="760" y="744" width="3" height="2" class="target-led" fill="#ef4444"/>
-          <rect x="1142" y="752" width="3" height="2" fill="#e9bc55"/>
-          <rect x="1150" y="752" width="3" height="2" fill="#ef4444"/>
-          <rect x="1300" y="706" width="3" height="2" fill="#e9bc55"/>
-          <rect x="1308" y="706" width="3" height="2" fill="#ef4444"/>
+        <!-- Restrained rack status LEDs -->
+        <g opacity="0.65">
+          <rect x="248" y="782" width="2.5" height="1.8" fill="#4fd1c0"/>
+          <rect x="256" y="782" width="2.5" height="1.8" fill="#e9bc55"/>
+          <rect x="588" y="768" width="2.5" height="1.8" fill="#4fd1c0"/>
+          <rect x="760" y="754" width="2.5" height="1.8" class="target-led" fill="#ef4444"/>
+          <rect x="1142" y="762" width="2.5" height="1.8" fill="#4fd1c0"/>
+          <rect x="1300" y="724" width="2.5" height="1.8" fill="#e9bc55"/>
         </g>
       </svg>
     </div>
@@ -177,7 +156,7 @@ export function mountCyberBackdrop(navElement) {
     root.style.setProperty('--sky-mid', mixRgb(a.midRgb, b.midRgb, t));
     root.style.setProperty('--sky-hor', mixRgb(a.horRgb, b.horRgb, t));
     root.style.setProperty('--stars-o', (a.stars + (b.stars - a.stars) * t).toFixed(3));
-    root.style.setProperty('--beam-o', (a.beam + (b.beam - a.beam) * t).toFixed(3));
+    root.style.setProperty('--sweep-o', (a.sweep + (b.sweep - a.sweep) * t).toFixed(3));
     root.style.setProperty('--grid-o', (a.grid + (b.grid - a.grid) * t).toFixed(3));
     return phaseLabel(hour, e);
   }
@@ -274,12 +253,12 @@ export function mountCyberBackdrop(navElement) {
   function tickParallax() {
     currentX += (targetX - currentX) * 0.08;
     currentY += (targetY - currentY) * 0.08;
-    const scrollShift = Math.min(window.scrollY * 0.035, 36);
+    const scrollShift = Math.min(window.scrollY * 0.03, 30);
 
     for (const layer of layers) {
       const depth = parseFloat(layer.dataset.depth || '0.1');
-      const tx = (currentX * depth * 34).toFixed(2);
-      const ty = (currentY * depth * 24 - scrollShift * depth).toFixed(2);
+      const tx = (currentX * depth * 28).toFixed(2);
+      const ty = (currentY * depth * 20 - scrollShift * depth).toFixed(2);
       layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
     }
 
