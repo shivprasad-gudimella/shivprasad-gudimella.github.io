@@ -1,9 +1,11 @@
 import './styles/main.css';
+import './styles/backdrop.css';
 import { PORTFOLIO_DATA } from './data/portfolio.js';
 import { mountIncident } from './ui/IncidentExercise.js';
 import { openProject } from './ui/ProjectPanel.js';
 import { mountFieldNotes } from './ui/FieldNotes.js';
 import { mountSounds } from './ui/Sounds.js';
+import { mountCyberBackdrop } from './ui/CyberBackdrop.js';
 import evidencePhoto from './assets/relay-evidence.webp';
 
 const { hero, patch, projects, experience, notebooks, focusAreas, education, contact } = PORTFOLIO_DATA;
@@ -56,8 +58,10 @@ mountFieldNotes(main.querySelector('.field-notes'), [
   ...experience.map(job => ({ category: 'Experience', title: job.org, role: job.role, detail: job.detail })),
   ...notebooks
 ]);
+const cyberBackdrop = mountCyberBackdrop(document.querySelector('header nav'));
 mountIncident(main, contained => {
   document.querySelector('#patch-status-text').textContent = contained ? patch.statusPatched : patch.statusUnpatched;
+  cyberBackdrop.setContained(contained);
 });
 main.querySelectorAll('[data-project-id]').forEach(button => {
   button.addEventListener('click', () => openProject(projects.find(p => p.id === button.dataset.projectId)));

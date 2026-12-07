@@ -9,11 +9,11 @@
   --grain: url('../assets/paper.png');
   font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
   color: var(--ink);
-  background: var(--grain), var(--paper);
+  background: var(--paper);
   font-synthesis: weight style;
 }
 * { box-sizing: border-box; }
-body { margin: 0 auto; width: min(94%, 1560px); padding-block: 1.1rem 2rem; }
+body { position: relative; z-index: 1; margin: 0 auto; width: min(94%, 1560px); padding-block: 1.1rem 2rem; }
 a { color: inherit; text-underline-offset: .19em; }
 button { color: inherit; font: inherit; cursor: pointer; }
 a:hover, summary:hover { color: var(--accent); }
