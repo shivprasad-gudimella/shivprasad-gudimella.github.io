@@ -14,5 +14,9 @@ export function openProject(project) {
   dialog.querySelector('#panel-links').innerHTML = project.links.map(link =>
     `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} ↗</a>`
   ).join('');
+  const preview = dialog.querySelector('#obscure-preview');
+  preview.hidden = project.id !== 'web-vuln-scanner';
+  preview.open = false;
+  preview.querySelectorAll('details').forEach(finding => { finding.open = false; });
   dialog.showModal();
 }

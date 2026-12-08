@@ -228,3 +228,15 @@ nav { align-items: center; flex-wrap: wrap; }
   .project, .project-top b { transition: none; }
   .project:hover, .project:focus-visible, .project:hover .project-top b { transform: none; }
 }
+
+.project[data-project-id="web-vuln-scanner"] .project-top b { font: 600 .73rem/1.4 monospace; }
+#obscure-preview { margin-top: 1.2rem; padding: 0; border: 1px solid var(--rule); background: var(--paper); }
+#obscure-preview > summary { padding: .85rem 1rem; color: var(--accent); }
+#obscure-preview small { margin-left: .5rem; color: var(--muted); }
+.report-body { padding: 0 1rem .6rem; }
+.report-body > p { color: var(--muted); margin: .3rem 0 1rem; }
+.report-finding summary { font-size: 1rem; }
+.report-finding dl { margin: .75rem 0 0; }
+.report-finding dt { font: bold .78rem/1.5 monospace; color: var(--accent); }
+.report-finding dd { margin: .25rem 0 .75rem; line-height: 1.45; }
+.report-finding code { font-size: .85rem; overflow-wrap: anywhere; }

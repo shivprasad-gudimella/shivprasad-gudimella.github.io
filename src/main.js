@@ -38,7 +38,7 @@ main.innerHTML = `
     <div class="work-grid">
       ${projects.map(p => `
         <button class="project" data-project-id="${p.id}">
-          <div class="project-top"><small>Project ${p.index}</small><b aria-hidden="true">↗</b></div>
+          <div class="project-top"><small>Project ${p.index}</small><b aria-hidden="true">${p.id === 'web-vuln-scanner' ? 'Sample report ↗' : '↗'}</b></div>
           <strong>${p.title}</strong>
           <p class="project-desc">${p.shortDesc}</p>
           <ul class="project-tags" aria-label="Tech stack">${p.stack.slice(0, 3).map(tag => `<li>${tag}</li>`).join('')}</ul>

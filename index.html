@@ -23,7 +23,22 @@
   <main id="main-content" tabindex="-1"></main>
   <dialog id="project-panel" aria-labelledby="panel-title">
     <form method="dialog"><span id="panel-index"></span><button aria-label="Close project details" autofocus>Close ×</button></form>
-    <h2 id="panel-title"></h2><p id="panel-summary"></p><hr><p id="panel-description"></p>
+    <h2 id="panel-title"></h2><p id="panel-summary"></p><details id="obscure-preview" hidden>
+      <summary>Try OBSCURE <small>Sample report</small></summary>
+      <div class="report-body">
+        <p>Illustrative evidence from a fictional application. Select a finding to review its assessment.</p>
+        <details class="report-finding"><summary>Session cookie protection</summary>
+          <dl><dt>Sample response header</dt><dd><code>Set-Cookie: session=[redacted]; Secure; SameSite=Lax</code></dd>
+          <dt>Assessment</dt><dd>The session cookie has Secure and SameSite attributes. It lacks HttpOnly, so scripts running on this origin can read it.</dd>
+          <dt>Recommended change</dt><dd>Add HttpOnly to the session cookie and verify it on a fresh sign-in.</dd></dl>
+        </details>
+        <details class="report-finding"><summary>Framing policy</summary>
+          <dl><dt>Sample response headers</dt><dd><code>Content-Security-Policy: frame-ancestors 'none'</code><br><code>X-Frame-Options: [absent]</code></dd>
+          <dt>Assessment</dt><dd>The missing legacy header alone could suggest a finding. The enforced content security policy already blocks framing in browsers that support it.</dd>
+          <dt>Disposition</dt><dd>No framing finding for those browsers. Review legacy browser requirements separately.</dd></dl>
+        </details>
+      </div>
+    </details><hr><p id="panel-description"></p>
     <h3>Architecture &amp; stack</h3><ul id="panel-stack"></ul><div id="panel-links"></div>
   </dialog>
   <script type="module" src="/src/main.js"></script>
