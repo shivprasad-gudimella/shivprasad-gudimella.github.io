@@ -23,11 +23,17 @@ main.innerHTML = `
         <a class="secondary" href="${import.meta.env.BASE_URL}Shivprasad_Resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+    <aside class="disclosure-index" aria-labelledby="disclosure-heading">
+      <h3 id="disclosure-heading">Disclosure index</h3>
+      <ul>${notebooks.filter(file => file.category === 'Disclosures').map(file =>
+        `<li><a href="#${file.id}"><span><strong>${file.indexTitle}</strong><small>${file.status}</small></span><b aria-hidden="true">↘</b></a></li>`
+      ).join('')}</ul>
+    </aside>
   </section>
   <section class="work" id="section-projects" aria-labelledby="work-title">
     <div class="work-head">
-      <div><small>Dossier · 03 Builds</small><h2 id="work-title">Selected <em>work</em></h2></div>
-      <p>Click any project to inspect architecture, stack, and source repository.</p>
+      <div><h2 id="work-title">Selected <em>work</em></h2></div>
+
     </div>
     <div class="work-grid">
       ${projects.map(p => `

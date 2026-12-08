@@ -138,21 +138,33 @@ export const PORTFOLIO_DATA = {
   notebooks: [
     {
       category: 'Disclosures',
+      id: 'note-sql-injection',
+      indexTitle: 'SQL injection',
+      status: 'Remediation observed',
       title: 'SQL injection in a live web application',
       detail: 'Parameter fuzzing revealed an input validation bypass that allowed SQL injection. I reported the finding and later observed remediation.'
     },
     {
       category: 'Disclosures',
+      id: 'note-stack-trace',
+      indexTitle: 'Stack trace exposure',
+      status: 'Reported to vendor',
       title: 'Information disclosure in an ASP.NET stack trace',
       detail: 'I found that essenvision.beehivehcm.com exposed an ASP.NET stack trace and reported the information disclosure to the vendor. I classified it as a security misconfiguration under OWASP Top 10 (2021), A05.'
     },
     {
       category: 'Disclosures',
+      id: 'note-otp-rate-limiting',
+      indexTitle: 'OTP rate limiting',
+      status: 'Vendor confirmed',
       title: 'OTP rate limiting',
       detail: 'I reported a rate-limiting vulnerability in the one-time password flow of a tournament-management application. The vendor confirmed the finding and is working on a fix.'
     },
     {
       category: 'Disclosures',
+      id: 'note-access-control',
+      indexTitle: 'Web & API access control',
+      status: 'Reported to vendor',
       title: 'Web & API access control',
       detail: 'I reported broken access control and unauthorized price changes on an e-commerce platform and recorded video evidence to support remediation.'
     },

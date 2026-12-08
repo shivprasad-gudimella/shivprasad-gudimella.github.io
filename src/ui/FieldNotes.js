@@ -46,6 +46,8 @@ export function mountFieldNotes(root, files) {
     list.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(Number(button.dataset.file) === index));
     });
+    if (file.id) reader.id = file.id;
+    else reader.removeAttribute('id');
     reader.innerHTML = `<small>${file.category}</small><h3>${file.title}</h3>
       ${file.role ? `<i>${file.role}</i>` : ''}<p>${file.detail}</p>
       ${file.url ? `<a href="${file.url}" target="_blank" rel="noopener noreferrer">${file.link} ↗</a>` : ''}`;
@@ -74,5 +76,25 @@ export function mountFieldNotes(root, files) {
       read(files[index].category, index);
     }
   });
-  browse(categories[0]);
+  function openLinkedFile() {
+    const index = files.findIndex(file => file.id && location.hash === `#${file.id}`);
+    if (index === -1) return false;
+    const category = files[index].category;
+    selections.set(category, index);
+    browse(category);
+    reader.tabIndex = -1;
+    reader.focus({ preventScroll: true });
+    reader.scrollIntoView({ block: 'center' });
+    return true;
+  }
+  window.addEventListener('hashchange', openLinkedFile);
+  // A visitor may have browsed other folders since following this same URL.
+  document.querySelector('.disclosure-index').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      openLinkedFile();
+    }
+  });
+  if (!openLinkedFile()) browse(categories[0]);
 }
