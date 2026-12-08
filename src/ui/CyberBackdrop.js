@@ -54,9 +54,27 @@ function createStarField() {
   return nodes.join('');
 }
 
+// Closed contour lines share a silhouette, like adjacent elevations on a survey map.
+function drawContours() {
+  return Array.from({ length: 18 }, (_, index) => {
+    const radius = 72 + index * 16;
+    const points = Array.from({ length: 96 }, (_, step) => {
+      const angle = step * Math.PI / 48;
+      const ridge = radius * (1 + .15 * Math.sin(angle * 3) + .08 * Math.cos(angle * 5 + index * .04));
+      const x = 410 + ridge * Math.cos(angle) * 1.32;
+      const y = 170 + ridge * Math.sin(angle) * .72;
+      return `${step ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    });
+    return `<path d="${points.join(' ')}Z" stroke-width="${index % 5 === 0 ? 1.4 : .7}"/>`;
+  }).join('');
+}
+
 function buildBackdropMarkup() {
   return `
     <div class="cyber-layer cyber-grid" data-depth="0.06"></div>
+    <svg class="survey-contours" viewBox="0 0 740 480" fill="none" focusable="false">
+      ${drawContours()}
+    </svg>
     <div class="cyber-layer cyber-stars" data-depth="0.12">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" focusable="false">
         ${createStarField()}
@@ -99,7 +117,7 @@ function buildBackdropMarkup() {
         <use href="#attackPathB" fill="none" stroke="#e9bc55" stroke-opacity="0.14" stroke-width="1.1" stroke-dasharray="3 8"/>
 
         <!-- Crisp packet traces -->
-        <g>
+        <g class="packet-traces">
           <circle r="7" fill="url(#pktTeal)">
             <animateMotion dur="18s" repeatCount="indefinite" begin="-2s"><mpath href="#attackPathA"/></animateMotion>
           </circle>
@@ -242,7 +260,7 @@ export function mountCyberBackdrop(navElement) {
     syncLive();
   });
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const layers = [...backdrop.querySelectorAll('[data-depth]')];
   let targetX = 0;
   let targetY = 0;
@@ -270,23 +288,33 @@ export function mountCyberBackdrop(navElement) {
   }
 
   function requestParallax() {
-    if (!reduceMotion && rafId === null) {
+    if (!motionPreference.matches && rafId === null) {
       rafId = window.requestAnimationFrame(tickParallax);
     }
   }
 
-  if (!reduceMotion) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-        targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-        requestParallax();
-      },
-      { passive: true }
-    );
-    window.addEventListener('scroll', requestParallax, { passive: true });
+  function trackPointer(e) {
+    targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    requestParallax();
   }
+
+  function syncMotion() {
+    window.removeEventListener('pointermove', trackPointer);
+    window.removeEventListener('scroll', requestParallax);
+    if (motionPreference.matches) {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = null;
+      layers.forEach(layer => layer.style.removeProperty('transform'));
+      backdrop.querySelector('.cyber-horizon').pauseAnimations();
+    } else {
+      backdrop.querySelector('.cyber-horizon').unpauseAnimations();
+      window.addEventListener('pointermove', trackPointer, { passive: true });
+      window.addEventListener('scroll', requestParallax, { passive: true });
+    }
+  }
+  motionPreference.addEventListener('change', syncMotion);
+  syncMotion();
 
   return {
     setContained(contained) {
@@ -295,6 +323,9 @@ export function mountCyberBackdrop(navElement) {
     destroy() {
       window.clearInterval(liveTimer);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      motionPreference.removeEventListener('change', syncMotion);
+      window.removeEventListener('pointermove', trackPointer);
+      window.removeEventListener('scroll', requestParallax);
       backdrop.remove();
     }
   };

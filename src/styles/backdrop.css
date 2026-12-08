@@ -214,3 +214,24 @@ footer {
     animation: none !important;
   }
 }
+
+/* Fade the survey into the right margin, leaving the reading column quiet. */
+.survey-contours {
+  position: absolute;
+  width: clamp(30rem, 63vw, 76rem);
+  right: -13%;
+  top: -6%;
+  stroke: #c0a568;
+  opacity: .28;
+  mask-image: radial-gradient(ellipse at 73% 38%, #000 4%, #000a 42%, transparent 69%);
+  transition: stroke .5s ease;
+}
+#cyber-backdrop.is-contained .survey-contours { stroke: #65baa9; }
+#cyber-backdrop.is-contained .packet-traces circle[fill="url(#pktAmber)"],
+#cyber-backdrop.is-contained .packet-traces circle[fill="#e9bc55"] { visibility: hidden; }
+@media(max-width:700px) {
+  .survey-contours { width: 105vw; right: -28%; top: 5%; opacity: .21; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .survey-contours { transition: none; }
+}
